@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTech Mecânica | Alta Performance em Matão - SP</title>
+    
+    <meta name="description" content="Oficina especializada em Matão. Diagnóstico avançado, injeção eletrônica e revisão de confiança. Proteja o coração do seu carro.">
+    <meta property="og:title" content="AutoTech Mecânica | Tecnologia e Confiança">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1200">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #0a0a0a; color: #f4f4f5; scroll-behavior: smooth; }
+        .text-accent { color: #ff3131; }
+        .bg-accent { background-color: #ff3131; }
+        .glass { background: rgba(15, 15, 15, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        
+        /* Service Card Styles */
+        .card-service { background: #121212; border: 1px solid #222; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-service:hover { border-color: #ff3131; transform: translateY(-5px); }
+        .card-service.selected { border-color: #ff3131; background: #250a0a; box-shadow: 0 0 20px rgba(255, 49, 49, 0.2); }
+        
+        /* FAQ Styles */
+        .faq-item { border-bottom: 1px solid #222; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 1.5rem; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); color: #ff3131; }
+
+        /* Social Proof Animation */
+        #social-popup { transform: translateX(-150%); transition: transform 0.7s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+        #social-popup.show { transform: translateX(0); }
+
+        /* Custom Button */
+        .btn-pulse { animation: shadow-pulse 2s infinite; }
+        @keyframes shadow-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 49, 49, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 49, 49, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 49, 49, 0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="bg-accent text-white py-2 text-center text-xs font-bold uppercase tracking-tighter sticky top-0 z-[110]">
+        ⚡ Promoção de Abril: Ganhe 15% de desconto na primeira revisão completa. <a href="javascript:void(0)" onclick="openWhatsApp('Quero meu desconto de 15%!')" class="underline ml-2">Agendar Agora!</a>
+    </div>
+
+    <header class="sticky top-[32px] w-full z-[100] glass">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-bolt text-accent text-2xl"></i>
+                <span class="text-2xl font-extrabold tracking-tighter italic">AUTOTECH<span class="text-accent">.</span></span>
+            </div>
+            <nav class="hidden lg:flex gap-10 text-xs font-bold uppercase tracking-widest text-gray-400">
+                <a href="#inicio" class="hover:text-white transition">Início</a>
+                <a href="#servicos" class="hover:text-white transition text-accent">Serviços</a>
+                <a href="#faq" class="hover:text-white transition">Dúvidas</a>
+                <a href="#contato" class="hover:text-white transition">Matão/SP</a>
+            </nav>
+            <a href="javascript:void(0)" onclick="openWhatsApp('Olá! Vi o site e quero agendar uma revisão.')" class="bg-accent px-6 py-2 rounded-lg font-bold text-xs hover:bg-red-700 transition shadow-lg">WHATSAPP</a>
+        </div>
+    </header>
+
+    <section id="inicio" class="relative min-h-[85vh] flex items-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover opacity-20 grayscale" alt="Oficina High Tech" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10 pt-10">
+            <div class="max-w-4xl" data-aos="fade-up">
+                <span class="text-accent font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Centro Automotivo Especializado</span>
+                <h1 class="text-5xl md:text-8xl font-extrabold leading-[1.1] mb-8">Proteja o <span class="italic text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">coração</span> <br>do seu carro.</h1>
+                <p class="text-gray-400 text-lg md:text-xl mb-12 max-w-2xl leading-relaxed font-light">Não espere o barulho virar prejuízo. Em Matão, somos a única oficina que une diagnósticos computadorizados à transparência total via WhatsApp.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="scrollToId('servicos')" class="bg-accent px-10 py-5 rounded-2xl font-bold text-lg btn-pulse hover:scale-105 transition flex items-center justify-center gap-3">
+                        <i class="fas fa-wrench"></i> MONTAR ORÇAMENTO
+                    </button>
+                    <button onclick="openWhatsApp('Preciso de um diagnóstico rápido para meu carro.')" class="bg-white/5 border border-white/10 px-10 py-5 rounded-2xl font-bold text-lg hover:bg-white/10 transition">
+                        FALAR COM MECÂNICO
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-[#0d0d0d]">
+        <div class="container mx-auto px-6">
+            <h2 class="text-2xl font-bold mb-10 text-center md:text-left tracking-tighter">BASTIDORES <span class="text-accent underline">AO VIVO</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div class="aspect-[9/16] bg-zinc-900 rounded-2xl overflow-hidden relative border border-white/10 group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition duration-500" loading="lazy">
+                    <div class="absolute inset-0 flex items-center justify-center"><i class="fas fa-play text-white text-2xl opacity-50"></i></div>
+                    <div class="absolute bottom-4 left-4 text-[10px] font-bold uppercase tracking-widest">Motor V8</div>
+                </div>
+                <div class="aspect-[9/16] bg-zinc-900 rounded-2xl overflow-hidden relative border border-white/10 group cursor-pointer hidden md:block">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition duration-500" loading="lazy">
+                    <div class="absolute bottom-4 left-4 text-[10px] font-bold uppercase tracking-widest">Diagnóstico</div>
+                </div>
+                </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="py-24 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-extrabold mb-4 uppercase">Escolha o seu <span class="text-accent italic">Check-up</span></h2>
+                <p class="text-gray-500 max-w-xl mx-auto">Selecione um ou mais serviços e receba um orçamento prévio em menos de 5 minutos.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="card-service p-8 rounded-3xl group" onclick="toggleService(this, 'Troca de Óleo High Performance')">
+                    <i class="fas fa-oil-can text-3xl mb-6 text-accent"></i>
+                    <h3 class="text-xl font-bold mb-3">Troca de Óleo</h3>
+                    <p class="text-gray-500 text-sm mb-4">Proteja o motor com lubrificantes premium e filtros originais.</p>
+                    <span class="text-[10px] font-bold text-accent uppercase tracking-widest">Vital para o motor</span>
+                </div>
+                <div class="card-service p-8 rounded-3xl group" onclick="toggleService(this, 'Revisão de Segurança (Viagem)')">
+                    <i class="fas fa-shield-cat text-3xl mb-6 text-accent"></i>
+                    <h3 class="text-xl font-bold mb-3">Revisão Completa</h3>
+                    <p class="text-gray-500 text-sm mb-4">Segurança total para sua família com check-up de 50 itens.</p>
+                    <span class="text-[10px] font-bold text-accent uppercase tracking-widest">Ideal para viajar</span>
+                </div>
+                <div class="card-service p-8 rounded-3xl group" onclick="toggleService(this, 'Scanner de Injeção Eletrônica')">
+                    <i class="fas fa-microchip text-3xl mb-6 text-accent"></i>
+                    <h3 class="text-xl font-bold mb-3">Injeção & Scanner</h3>
+                    <p class="text-gray-500 text-sm mb-4">Elimine falhas e reduza o consumo de combustível.</p>
+                    <span class="text-[10px] font-bold text-accent uppercase tracking-widest">Tecnologia digital</span>
+                </div>
+                <div class="card-service p-8 rounded-3xl group" onclick="toggleService(this, 'Freios e Amortecedores')">
+                    <i class="fas fa-car-side text-3xl mb-6 text-accent"></i>
+                    <h3 class="text-xl font-bold mb-3">Freios & ABS</h3>
+                    <p class="text-gray-500 text-sm mb-4">Frenagem precisa e estabilidade em qualquer terreno.</p>
+                    <span class="text-[10px] font-bold text-accent uppercase tracking-widest">Sua vida em 1º lugar</span>
+                </div>
+            </div>
+
+            <div class="flex justify-center" data-aos="zoom-in">
+                <button onclick="sendBudget()" class="bg-accent px-12 py-6 rounded-2xl font-black text-xl hover:bg-red-700 transition shadow-[0_0_50px_rgba(255,49,49,0.3)] flex items-center gap-4">
+                    SOLICITAR AGENDAMENTO (<span id="svc-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 bg-zinc-950 border-y border-white/5">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold mb-12 text-center uppercase italic tracking-tighter italic">Respostas <span class="text-accent">Sinceras</span></h2>
+            <div class="space-y-2">
+                <div class="faq-item p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold text-lg">
+                        <span>Quanto tempo demora uma revisão básica?</span>
+                        <i class="fas fa-plus faq-icon transition-transform"></i>
+                    </div>
+                    <p class="faq-answer mt-4 text-gray-500">Para trocas de óleo e check-ups preventivos, entregamos em até 2 horas. Temos sala de espera com café e Wi-Fi.</p>
+                </div>
+                <div class="faq-item p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold text-lg">
+                        <span>Posso parcelar o serviço?</span>
+                        <i class="fas fa-plus faq-icon transition-transform"></i>
+                    </div>
+                    <p class="faq-answer mt-4 text-gray-500">Sim! Parcelamos em até 10x sem juros no cartão para revisões acima de R$ 500. Aceitamos Pix com desconto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato" class="py-24 bg-black">
+        <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20">
+            <div>
+                <h2 class="text-5xl font-black mb-8 italic">VEM PRA <br><span class="text-accent">AUTOTECH.</span></h2>
+                <div class="space-y-6 text-lg text-gray-400">
+                    <p><i class="fas fa-location-dot text-accent mr-4"></i> Rua Sinharinha Frota, 1234 - Centro, Matão/SP</p>
+                    <p><i class="fas fa-phone text-accent mr-4"></i> (16) 3382-0000</p>
+                    <p><i class="fab fa-whatsapp text-accent mr-4"></i> (16) 99999-9999</p>
+                </div>
+                <div class="mt-12 flex gap-4 text-2xl">
+                    <i class="fab fa-instagram hover:text-accent cursor-pointer"></i>
+                    <i class="fab fa-facebook hover:text-accent cursor-pointer"></i>
+                </div>
+            </div>
+            <div class="h-[400px] rounded-3xl overflow-hidden grayscale contrast-125 border border-white/10">
+                <iframe src="http://googleusercontent.com/maps.google.com/3" class="w-full h-full" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </footer>
+
+    <div id="social-popup" class="fixed bottom-10 left-6 z-[105] bg-white text-black p-4 rounded-2xl shadow-2xl flex items-center gap-4 max-w-xs border-l-8 border-accent">
+        <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center text-accent">
+            <i class="fas fa-check-circle text-2xl"></i>
+        </div>
+        <div>
+            <p class="text-[10px] uppercase font-black text-accent tracking-widest mb-1">Agendamento Realizado</p>
+            <p class="text-xs font-bold leading-tight"><span id="popup-name">Ricardo S.</span> de Matão agendou uma revisão agora!</p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // WhatsApp e Tracking
+        function openWhatsApp(msg) {
+            console.log(`[Lead] Mensagem enviada: ${msg}`);
+            window.open(`https://wa.me/5516999999999?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Seletor de Serviços
+        let selected = [];
+        function toggleService(el, name) {
+            el.classList.toggle('selected');
+            if(selected.includes(name)) {
+                selected = selected.filter(s => s !== name);
+            } else {
+                selected.push(name);
+            }
+            document.getElementById('svc-count').innerText = selected.length;
+        }
+
+        function sendBudget() {
+            if(selected.length === 0) {
+                openWhatsApp("Olá! Gostaria de falar sobre os serviços da oficina.");
+                return;
+            }
+            let text = "Olá! Selecionei esses serviços no site e quero um orçamento:\n\n";
+            selected.forEach(s => text += `✅ ${s}\n`);
+            openWhatsApp(text);
+        }
+
+        // FAQ Toggle
+        function toggleFaq(el) {
+            el.classList.toggle('active');
+        }
+
+        // Social Proof Popup Logic
+        const names = ["Eduardo", "Ana Paula", "Marcos", "Beto", "Juliana", "Felipe", "Sandra"];
+        function showSocial() {
+            const popup = document.getElementById('social-popup');
+            const nameEl = document.getElementById('popup-name');
+            nameEl.innerText = names[Math.floor(Math.random() * names.length)] + " " + String.fromCharCode(65 + Math.floor(Math.random() * 26)) + ".";
+            
+            popup.classList.add('show');
+            setTimeout(() => popup.classList.remove('show'), 6000);
+        }
+
+        setTimeout(showSocial, 5000);
+        setInterval(showSocial, 25000);
+
+        function scrollToId(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
